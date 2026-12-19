@@ -579,7 +579,8 @@ end
 --- @return table
 Framework.GetOwnedVehicles = function(src)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT vehicle, plate FROM owned_vehicles WHERE owner = '" .. citizenId .. "'")
+    if not citizenId then return {} end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM owned_vehicles WHERE owner = ?', { citizenId })
     local vehicles = {}
     for i = 1, #result do
         local vehicle = result[i].vehicle
