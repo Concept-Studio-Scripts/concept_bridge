@@ -593,16 +593,16 @@ end
 ---@description Returns a table of owned vehicles for the player. format is {id = id, vehicle = model, plate = plate}
 ---@param src number
 ---@param plate string
----@return table
+---@return table|false
 Framework.IsVehicleOwnedByPlayer = function(src, plate)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT id, vehicle, plate FROM owned_vehicles WHERE owner = '" .. citizenId .. "' AND plate = '" .. plate .. "'")
+    if not citizenId then return false end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM owned_vehicles WHERE owner = ? AND plate = ?', { citizenId, plate })
     if not result[1] then return false end
 
-    local id = result[1].id
     local vehicle = result[1].vehicle
     local model = json.decode(vehicle).model
-    return { id = id, vehicle = model, plate = plate }
+    return { id = plate, vehicle = model, plate = plate } -- (the plate is the key of owned_vehicles)
 end
 
 ---@description Registers a usable item with a callback function.
