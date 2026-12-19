@@ -116,6 +116,7 @@
 - Keep the `default` of qb-input fields in the converted dialogs.
 - Show the options of qb-input radio fields, as a select field.
 - Run menu options that use `event` or `serverEvent` with qb-menu.
+- Show error and success notifications as such with the default provider.
 
 ## [1.1.1] - 2026-10-22
 
