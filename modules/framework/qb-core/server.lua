@@ -135,7 +135,7 @@ Framework.GetItemInfo = function(item)
     local repackedTable = {
         name = itemData.name,
         label = itemData.label,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = itemData.image
@@ -222,7 +222,7 @@ Framework.GetItemBySlot = function(src, slot)
                 count = v.amount or v.count,
                 metadata = v.info,
                 slot = v.slot,
-                stack = v.unique or false,
+                stack = not v.unique,
                 description = v.description or "none",
             }
         end
@@ -572,7 +572,7 @@ Framework.GetItemInfo = function(item)
     return {
         name = itemData.name,
         label = itemData.label or itemData.name,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = itemData.image
