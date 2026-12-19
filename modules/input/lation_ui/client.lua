@@ -7,7 +7,13 @@ Input = {}
 function Input.Open(title, data, isQBFormat, submitText)
     local inputs = data.inputs
     if isQBFormat then
-        return exports.lation_ui:input({title = title, inputs = QBToOxInput(inputs)})
+        local returnData = exports.lation_ui:input({title = title, options = QBToOxInput(inputs)})
+        if not returnData then return end
+        local convertedData = {}
+        for i, v in ipairs(inputs) do
+            convertedData[v.name] = returnData[i]
+        end
+        return convertedData
     else
         return exports.lation_ui:input({title = title, options = data})
     end
