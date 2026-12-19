@@ -22,7 +22,8 @@ function QBToOxInput(data)
             name = i,
             type = QBTypeToOxType(v.type),
             required = v.isRequired,
-            default = v.placeholder,
+            default = v.default,
+            placeholder = v.placeholder,
         }
         if v.type == "select" then
             input.options = {}
