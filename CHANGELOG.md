@@ -45,6 +45,8 @@
 - Fill `onDuty` in the ESX client job data.
 - Match the given metadata fields in the QBCore `GetItem` and `GetItemCount`. A metadata
   filter never found anything before.
+- Use query parameters in the QBCore owned-vehicle lookups, and return nothing for a
+  player who is not loaded.
 
 ## [1.1.1] - 2026-10-22
 
