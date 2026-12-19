@@ -1,6 +1,7 @@
 Logs = Logs or {}
 local BridgeServerConfig = BridgeServerConfig or lib.require('@concept_bridge.settings.serverConfig')
 
+local MAX_EMBEDS = 10 -- Discord refuses a webhook message with more
 local pendingLogs = {}
 local sendTimer = nil
 
@@ -27,11 +28,13 @@ local function sendBufferedLogsToDiscord()
         })
     end
 
-    PerformHttpRequest(BridgeServerConfig.WebhookURL, function(err, text, headers) end, 'POST', json.encode({
-        username = 'Community_Bridge Logger',
-        avatar_url = 'https://avatars.githubusercontent.com/u/192999457?s=400&u=da632e8f64c85def390cfd1a73c3b664d6882b38&v=4',
-        embeds = embeds
-    }), { ['Content-Type'] = 'application/json' })
+    for first = 1, #embeds, MAX_EMBEDS do
+        PerformHttpRequest(BridgeServerConfig.WebhookURL, function(err, text, headers) end, 'POST', json.encode({
+            username = 'Community_Bridge Logger',
+            avatar_url = 'https://avatars.githubusercontent.com/u/192999457?s=400&u=da632e8f64c85def390cfd1a73c3b664d6882b38&v=4',
+            embeds = table.move(embeds, first, math.min(first + MAX_EMBEDS - 1, #embeds), 1, {})
+        }), { ['Content-Type'] = 'application/json' })
+    end
 
     pendingLogs = {}
     sendTimer = nil
