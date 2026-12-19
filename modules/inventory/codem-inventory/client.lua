@@ -20,7 +20,7 @@ Inventory.GetItemInfo = function(item)
     return {
         name = itemData[item].name or "Missing Name",
         label = itemData[item].label or "Missing Label",
-        stack = itemData[item].unique or "false",
+        stack = not itemData[item].unique,
         weight = itemData[item].weight or "0",
         description = itemData[item].description or "none",
         image = image,
@@ -55,7 +55,7 @@ Inventory.GetPlayerInventory = function()
             count = v.amount or v.count,
             slot = v.slot,
             metadata = v.info or v.metadata or {},
-            stack = v.unique,
+            stack = not v.unique,
             close = v.useable,
             weight = v.weight
         })
