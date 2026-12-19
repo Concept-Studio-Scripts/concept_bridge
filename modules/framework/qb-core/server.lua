@@ -496,7 +496,7 @@ Framework.GetAccountBalance = function(src, _type)
     if not player then return 0 end
     local playerData = player.PlayerData
     if _type == 'money' then _type = 'cash' end
-    return playerData.money[_type]
+    return tonumber(playerData.money[_type]) or 0
 end
 
 ---@description This will add an item, and return true or false based on success
