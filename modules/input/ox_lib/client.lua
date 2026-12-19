@@ -9,12 +9,9 @@ function Input.Open(title, data, isQBFormat, submitText)
     if isQBFormat then
         local convertedData = {}
         local returnData = lib.inputDialog(title, QBToOxInput(inputs))
-        for i, v in pairs(inputs) do
-            for k, j in pairs(returnData or {}) do
-                if k == v.name then
-                    convertedData[v.name] = j
-                end
-            end
+        if not returnData then return end
+        for i, v in ipairs(inputs) do
+            convertedData[v.name] = returnData[i] -- (ox_lib answers in the order of the rows)
         end
         return convertedData
     else
