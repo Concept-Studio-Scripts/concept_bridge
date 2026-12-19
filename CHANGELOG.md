@@ -96,6 +96,7 @@
   nothing plays.
 - Play an effect once with `Particle.CreateOnEntity` when it is not looped. It never ended.
 - Show effects that cannot loop in `Particle.Play`.
+- Apply the colour to looped particle effects.
 
 ## [1.1.1] - 2026-10-22
 

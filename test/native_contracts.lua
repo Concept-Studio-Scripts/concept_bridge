@@ -4,6 +4,7 @@ local env = setmetatable({
     lib = {requestNamedPtfxAsset = function() end},
     AddEventHandler = function() end, exports = function() end,
     UseParticleFxAssetNextCall = function() end, SetParticleFxNonLoopedColour = function() end,
+    SetParticleFxLoopedColour = function() end,
     StartParticleFxLoopedAtCoord = function() return 0 end,
     DoesParticleFxLoopedExist = function() return false end,
     Wait = function(delay) delays[#delays + 1] = {delay = delay, releases = releases} end,
