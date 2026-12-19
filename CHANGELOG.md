@@ -67,6 +67,7 @@
   withdrawals at the same time cannot push the account below zero.
 - Send a burst of built-in Discord logs in messages of ten. Discord refuses more than ten
   at once, so all of them were lost.
+- Send the inventory update event once per change with the default inventory.
 
 ## [1.1.1] - 2026-10-22
 

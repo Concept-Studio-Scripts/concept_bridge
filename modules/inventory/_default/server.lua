@@ -18,7 +18,6 @@ end
 Inventory.AddItem = function(src, item, count, slot, metadata)
     local success = Framework.AddItem(src, item, count, slot, metadata)
     if not success then return false end
-    TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, {action = "add", item = item, count = count, slot = slot, metadata = metadata})
     return success
 end
 
@@ -33,7 +32,6 @@ Inventory.RemoveItem = function(src, item, count, slot, metadata)
     item = type(item) == "table" and item.name or item
     local success = Framework.RemoveItem(src, item, count, slot, metadata)
     if not success then return false end
-    TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, {action = "remove", item = item, count = count, slot = slot, metadata = metadata})
     return success
 end
 
