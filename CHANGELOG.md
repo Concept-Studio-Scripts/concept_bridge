@@ -87,6 +87,7 @@
 - Respect `heading` in `ServerEntity.CreateBulk`.
 - Turn a spawned entity at once when its `rotation` or `heading` is updated.
 - Send the existing server markers to players who join later.
+- Remove server markers when the script that made them stops.
 
 ## [1.1.1] - 2026-10-22
 

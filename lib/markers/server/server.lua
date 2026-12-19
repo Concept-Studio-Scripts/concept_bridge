@@ -1,6 +1,7 @@
 ---@diagnostic disable: duplicate-set-field
 Marker = {}
 local Created = {}
+local owners = {} -- marker id -> the script that made it
 
 function Marker.New(data)
     if not data.position or not data.position.x or not data.position.y or not data.position.z then
@@ -28,11 +29,13 @@ function Marker.New(data)
         drawDistance = data.drawDistance,
     }
     Created[_id] = data
+    owners[_id] = GetInvokingResource() or GetCurrentResourceName()
     return _id
 end
 function Marker.Destroy(id)
     if not id or not Created[id] then return end
     Created[id] = nil
+    owners[id] = nil
     return true
 end
 
@@ -74,6 +77,14 @@ end
 
 AddEventHandler('concept_bridge:Server:OnPlayerLoaded', function(src)
     if next(Created) then TriggerClientEvent("concept_bridge:Client:MarkerBulk", src, Created) end
+end)
+
+AddEventHandler('onResourceStop', function(resource)
+    local ids = {}
+    for id, owner in pairs(owners) do
+        if owner == resource then ids[#ids + 1] = id end
+    end
+    if #ids > 0 then Marker.RemoveBulk(ids) end
 end)
 
 exports("Marker", function() return Marker end)
