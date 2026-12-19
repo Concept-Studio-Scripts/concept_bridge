@@ -50,12 +50,16 @@ end
 
 function Marker.CreateBulk(datas)
     if not datas then return end
-    local toClient = {}
-    for k, v in pairs(datas) do
-        table.insert(toClient, Marker.Create(v))
+    local ids, toClient = {}, {}
+    for _, v in pairs(datas) do
+        local id = Marker.New(v)
+        if id then
+            ids[#ids + 1] = id
+            toClient[#toClient + 1] = Created[id]
+        end
     end
-    TriggerClientEvent("concept_bridge:Client:MarkerBulk", -1, toClient)
-    return toClient
+    if #ids > 0 then TriggerClientEvent("concept_bridge:Client:MarkerBulk", -1, toClient) end
+    return ids
 end
 
 function Marker.RemoveBulk(ids)

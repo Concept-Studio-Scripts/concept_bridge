@@ -32,6 +32,8 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Send the markers of `Marker.CreateBulk` in one event. It sent one event per marker and
+  then a bulk event that clients could not use.
 
 ## [1.1.1] - 2026-10-22
 
