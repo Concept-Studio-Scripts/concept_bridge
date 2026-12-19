@@ -118,7 +118,6 @@ end
 
 function Math.GetOffsetFromMatrix(position, rotation, offset)
     local rotated = RotVector(offset, rotation)
-    print("Rotated: " .. tostring(rotated))
     return position + rotated
 end
 

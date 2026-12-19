@@ -101,6 +101,7 @@
 - Take off props that a restored look does not have in `Utility.SetEntitySkinData`.
 - Use the 0.35 default when `Utility.Draw3DHelpText` is called without a scale, instead of
   failing with an error.
+- Stop printing a debug line on every `Math.GetOffsetFromMatrix` call.
 
 ## [1.1.1] - 2026-10-22
 
