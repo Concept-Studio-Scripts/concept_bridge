@@ -35,6 +35,7 @@
 - Return the label, weight and image from the ESX server `GetItemInfo`. It was empty for
   every item.
 - Return the right `stack` value for one_inventory items. It was the opposite.
+- Do not leave an entity behind when the player walks away while its model is loading.
 
 ## [1.1.1] - 2026-10-22
 

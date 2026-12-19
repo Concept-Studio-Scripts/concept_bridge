@@ -1,4 +1,5 @@
 local entityPoints = {}
+local spawning = {} -- the running spawn of each entity; leaving the area or deleting it clears this
 Utility = Utility or lib.require('@concept_bridge.lib.utility.client.utility')
 ClientEntity = {
     All = {},
@@ -74,6 +75,8 @@ end
 --- @param entityData EntityData
 local function SpawnEntity(entityData)
     if entityData.spawned and DoesEntityExist(entityData.spawned) then return end -- Already spawned
+    local spawn = {}
+    spawning[entityData] = spawn
     if entityData.model then
         local loaded, model = pcall(lib.requestModel, entityData.model)
         if not loaded then
@@ -81,6 +84,10 @@ local function SpawnEntity(entityData)
             return
         end
 
+        if spawning[entityData] ~= spawn then
+            SetModelAsNoLongerNeeded(model)
+            return
+        end
         local entity = nil
         local coords = entityData.coords
         local rotation = entityData.rotation or vector3(0.0, 0.0, entityData.heading or 0.0) -- Default rotation if not provided
@@ -109,6 +116,7 @@ end
 --- @param entityData EntityData
 local function RemoveEntity(entityData)
     if not entityData then return end
+    spawning[entityData] = nil
     if entityData.OnRemove then
         pcall(function (...)
             return entityData.OnRemove(entityData)
