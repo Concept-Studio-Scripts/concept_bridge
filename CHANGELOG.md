@@ -43,6 +43,8 @@
 - Return no row from the ESX `GetItem` when the player has none of the item.
 - Fill `onDuty` in the ESX server job data.
 - Fill `onDuty` in the ESX client job data.
+- Match the given metadata fields in the QBCore `GetItem` and `GetItemCount`. A metadata
+  filter never found anything before.
 
 ## [1.1.1] - 2026-10-22
 
