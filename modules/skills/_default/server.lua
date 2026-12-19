@@ -147,7 +147,8 @@ function Skills.SetSkillLevel(src, skillName, level)
     local playerSkills = Framework.GetPlayerMetadata(src, "concept_bridge_skills") or {}
     local skill = playerSkills[skillName] or table.clone(defaultSkills)
 
-    level = math.min(math.max(1, level), 99)
+    local maxLevel = Skills.All[skillName] and Skills.All[skillName].maxLevel or 99
+    level = math.min(math.max(1, level), maxLevel)
     skill.level = level
     skill.currentXP = 0
 

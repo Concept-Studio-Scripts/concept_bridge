@@ -32,6 +32,7 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Use the maximum level of the skill in `Skills.SetSkillLevel`.
 
 ## [1.1.1] - 2026-10-22
 
