@@ -2,6 +2,14 @@ Anim = Anim or {}
 Anim.Active = Anim.Active or {}
 Anim.isUpdateLoopRunning = Anim.isUpdateLoopRunning or false
 
+local function finish(id, completed, reason)
+    local onComplete = Anim.Active[id].onComplete
+    Anim.Active[id] = nil -- first: the callback may play the next animation with this id
+    if not onComplete then return end
+    local ok, problem = pcall(onComplete, completed, reason)
+    if not ok then print(('[Anim] onComplete of %s failed: %s'):format(id, problem)) end
+end
+
 --- This will start the animation update loop.
 function Anim.Start()
     if Anim.isUpdateLoopRunning then return end
@@ -20,10 +28,8 @@ function Anim.Start()
                     local animData = Anim.Active[id]
                     if animData then
                         local entity = animData.entity
-                        local onComplete = animData.onComplete
                         if not DoesEntityExist(entity) then
-                            if onComplete then onComplete(false, "despawned") end
-                            Anim.Active[id] = nil
+                            finish(id, false, "despawned")
                         elseif animData.status == "pending_task" then
                             TaskPlayAnim(entity, animData.animDict, animData.animName, animData.blendIn, animData.blendOut, animData.duration, animData.flag, animData.playbackRate, false, false, false)
                             animData.startTime = GetGameTimer()
@@ -39,8 +45,7 @@ function Anim.Start()
                                 animationCompletedNaturally = true
                             end
                             if animationCompletedNaturally then
-                                if onComplete then onComplete(true, "completed") end
-                                Anim.Active[id] = nil
+                                finish(id, true, "completed")
                             end
                         end
                     end
