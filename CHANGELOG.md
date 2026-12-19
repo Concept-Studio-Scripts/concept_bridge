@@ -32,6 +32,8 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Remove server-created entities from the clients when their script stops or
+  `DestroyBulk` is called. They stayed in the world.
 
 ## [1.1.1] - 2026-10-22
 
