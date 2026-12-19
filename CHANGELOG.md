@@ -84,6 +84,7 @@
   `DestroyBulk` is called. They stayed in the world.
 - Forget deleted server entities, so a stopping script no longer deletes an id that
   another script uses by then.
+- Respect `heading` in `ServerEntity.CreateBulk`.
 
 ## [1.1.1] - 2026-10-22
 

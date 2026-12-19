@@ -38,7 +38,7 @@ function ServerEntity.CreateBulk(entities)
     local createdEntities = {}
     for _, entityData in pairs(entities) do
         local id = entityData.id or lib.string.random('................')
-        local entity =  ServerEntity.New(id, entityData.entityType, entityData.model, entityData.coords, entityData.rotation, entityData)
+        local entity =  ServerEntity.New(id, entityData.entityType, entityData.model, entityData.coords, entityData.rotation or vector3(0.0, 0.0, entityData.heading or 0.0), entityData)
         createdEntities[id] = entity
     end
     TriggerClientEvent("concept_bridge:client:CreateEntities", -1, createdEntities)
