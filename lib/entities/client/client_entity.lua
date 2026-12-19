@@ -214,6 +214,7 @@ function ClientEntity.SetKey(id, key, value)
     local handler = rawget(entityData, handlerKey)
     entityData[key] = value
     if key == 'coords' then ClientEntity.UpdateCoords(id, value) end
+    if key == 'model' then ClientEntity.ChangeModel(id, value) end
     if handler then
         pcall(function()
             handler(entityData, key, value, oldData)
