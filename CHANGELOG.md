@@ -59,6 +59,7 @@
 - Match the given metadata fields in the ox_core `GetItem`.
 - Send the Qbox inventory update event only after an item was really added or removed.
 - Return nothing from the Qbox `GetPlayerGang` while the player is not loaded.
+- Start from 0 in the Qbox `AddStress` when the player has no stress value yet.
 
 ## [1.1.1] - 2026-10-22
 

@@ -252,7 +252,7 @@ Framework.AddStress = function(src, value)
     local player = Framework.GetPlayer(src)
     if not player then return end
     local playerData = player.PlayerData
-    local newStress = playerData.metadata.stress + value
+    local newStress = (playerData.metadata.stress or 0) + value
     player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
