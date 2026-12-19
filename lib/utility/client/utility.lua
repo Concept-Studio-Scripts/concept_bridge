@@ -106,7 +106,7 @@ function Utility.ReloadSkin()
     Utility.SetEntitySkinData(ped, skinData)
     local poolObject = GetGamePool("CObject")
     for _, props in pairs(poolObject) do
-        if IsEntityAttachedToEntity(ped, props) then
+        if IsEntityAttachedToEntity(props, ped) then
             SetEntityAsMissionEntity(props, true, true)
             DeleteObject(props)
             DeleteEntity(props)
