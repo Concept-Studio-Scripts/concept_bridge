@@ -21,6 +21,7 @@ function QBToOxInput(data)
             label = v.text,
             name = i,
             type = QBTypeToOxType(v.type),
+            password = v.type == "password" or nil,
             required = v.isRequired,
             default = v.placeholder,
         }
