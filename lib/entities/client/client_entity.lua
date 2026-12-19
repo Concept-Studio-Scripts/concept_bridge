@@ -403,6 +403,14 @@ RegisterNetEvent("concept_bridge:client:DeleteEntity", function(id)
     ClientEntity.Destroy(id)
 end)
 
+RegisterNetEvent("concept_bridge:client:DeleteBulk", function(entities)
+    local src = source
+    if src ~= 65535 then return end -- Server only
+    for _, entityData in pairs(entities or {}) do
+        ClientEntity.Destroy(entityData.id)
+    end
+end)
+
 RegisterNetEvent("concept_bridge:client:UpdateEntity", function(id, data)
     local src = source
     if src ~= 65535 then return end -- Server only

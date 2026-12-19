@@ -80,6 +80,8 @@
 - Return the right `stack` value for qs-inventory items. It was the opposite.
 - Return the right `stack` value for jpr-inventory items. It was the opposite.
 - Return the right `stack` value for codem-inventory items. It was the opposite.
+- Remove server-created entities from the clients when their script stops or
+  `DestroyBulk` is called. They stayed in the world.
 
 ## [1.1.1] - 2026-10-22
 
