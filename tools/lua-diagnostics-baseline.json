@@ -879,15 +879,6 @@
       "side": "server",
       "file": "modules/framework/qb-core/server.lua",
       "code": "return-type-mismatch",
-      "source": "if not player then return 0 end",
-      "message": "Annotations specify that return value #1 has a type of `string|nil`, returning value of type `integer` here instead.\n- `integer` cannot match `string|nil`\n- `integer` cannot match any subtypes in `string|nil`\n- Type `integer` cannot match `nil`\n- Type `number` cannot match `nil`\n- Type `integer` cannot match `string`\n- Type `number` cannot match `string`",
-      "count": 1,
-      "reason": "legacyAnnotation"
-    },
-    {
-      "side": "server",
-      "file": "modules/framework/qb-core/server.lua",
-      "code": "return-type-mismatch",
       "source": "if not result[1] then return false end",
       "message": "Annotations specify that return value #1 has a type of `table`, returning value of type `boolean` here instead.\n- `boolean` cannot match `table`\n- Type `boolean` cannot match `table`",
       "count": 1,
