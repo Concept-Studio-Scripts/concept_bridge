@@ -54,6 +54,8 @@
 - Return the right `stack` value for QBCore items. It was the opposite.
 - Use query parameters in the Qbox owned-vehicle lookups, and return nothing for a
   player who is not loaded.
+- Match the given metadata fields in the Qbox `GetItem` and `GetItemCount`. A metadata
+  filter never found anything before.
 
 ## [1.1.1] - 2026-10-22
 
