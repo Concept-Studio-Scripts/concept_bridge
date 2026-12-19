@@ -68,6 +68,7 @@
 - Send a burst of built-in Discord logs in messages of ten. Discord refuses more than ten
   at once, so all of them were lost.
 - Send the inventory update event once per change with the default inventory.
+- Put an item in the requested slot with ox_inventory.
 
 ## [1.1.1] - 2026-10-22
 
