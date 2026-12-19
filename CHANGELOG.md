@@ -73,6 +73,7 @@
 - Return false from the ox_inventory `AddStashItems` when any item was refused.
 - Return false from the qb-inventory `AddStashItems` when any item was refused.
 - Return the real label from the qb-inventory `GetItemBySlot`.
+- Return true from the qb-inventory `RegisterShop` for a new shop.
 
 ## [1.1.1] - 2026-10-22
 

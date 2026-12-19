@@ -228,6 +228,7 @@ Inventory.RegisterShop = function(shopTitle, inventory, shopCoords, shopGroups)
     end
     Inventory.ShopData[shopTitle] = { inventory = repackedShopItems, coords = shopCoords, groups = shopGroups }
     qbInventory:CreateShop({ name = shopTitle, label = shopTitle, coords = shopCoords, items = repackedShopItems, })
+    return true
 end
 
 ---@description This will open a players inventory, used for admin purposes and stuff.
