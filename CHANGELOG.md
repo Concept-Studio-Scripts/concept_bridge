@@ -34,6 +34,7 @@
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
 - Return the label, weight and image from the ESX server `GetItemInfo`. It was empty for
   every item.
+- Return the right `stack` value for one_inventory items. It was the opposite.
 
 ## [1.1.1] - 2026-10-22
 

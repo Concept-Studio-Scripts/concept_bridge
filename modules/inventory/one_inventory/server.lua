@@ -57,7 +57,7 @@ Inventory.GetItemInfo = function(item)
     return {
         name = itemData.name,
         label = itemData.label,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = Inventory.GetImagePath(itemData.image or itemData.name)
@@ -100,7 +100,7 @@ Inventory.GetItemBySlot = function(src, slot)
         slot = slotData.slot,
         count = slotData.amount or slotData.count,
         metadata = slotData.info or slotData.metadata,
-        stack = slotData.unique,
+        stack = not slotData.unique,
         description = slotData.description
     }
 end
