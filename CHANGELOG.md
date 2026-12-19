@@ -102,6 +102,8 @@
 - Use the 0.35 default when `Utility.Draw3DHelpText` is called without a scale, instead of
   failing with an error.
 - Stop printing a debug line on every `Math.GetOffsetFromMatrix` call.
+- Raise a skill by several levels at once when one XP reward is enough for them, and stop
+  at its maximum level.
 
 ## [1.1.1] - 2026-10-22
 
