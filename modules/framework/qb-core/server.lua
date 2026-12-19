@@ -490,7 +490,7 @@ end
 ---@description This will remove money based on the type of account (money/bank)
 ---@param src number
 ---@param _type string
----@return string | nil
+---@return number | nil
 Framework.GetAccountBalance = function(src, _type)
     local player = Framework.GetPlayer(src)
     if not player then return 0 end
