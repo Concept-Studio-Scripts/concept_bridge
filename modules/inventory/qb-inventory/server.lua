@@ -89,7 +89,7 @@ Inventory.GetItemBySlot = function(src, slot)
         slot = slotData.slot,
         count = slotData.amount,
         metadata = slotData.info,
-        stack = slotData.unique,
+        stack = not slotData.unique,
         description = slotData.description
     }
 end
