@@ -49,28 +49,7 @@ jobs:
           sudo apt-get install --yes lua5.4
       - name: Check Lua regression contracts
         run: |
-          lua5.4 test/inventory_regressions.lua
-          lua5.4 test/provider_docs.lua
-          lua5.4 test/audit_regressions.lua
-          lua5.4 test/runtime_identity.lua
-          lua5.4 test/ox_lib_contracts.lua
-          lua5.4 test/shop_transactions.lua
-          lua5.4 test/housing_transitions.lua
-          lua5.4 test/consumer_contracts.lua
-          lua5.4 test/shell_access.lua
-          lua5.4 test/provider_selection.lua
-          lua5.4 test/esx_status_cache.lua
-          lua5.4 test/handler_security.lua
-          lua5.4 test/target_caninteract.lua
-          lua5.4 test/framework_client_state.lua
-          lua5.4 test/target_zones.lua
-          lua5.4 test/manifest_files.lua
-          lua5.4 test/extension_exports.lua
-          lua5.4 test/version_checker.lua
-          lua5.4 test/native_contracts.lua
-          lua5.4 test/skill_registry.lua
-          lua5.4 test/entity_rotation.lua
-          lua5.4 test/qb_menu.lua
+          for file in test/*.lua; do lua5.4 "$file"; done
       - name: Check standard-Lua fixture/helper syntax
         run: |
           luac5.4 -p modules/framework/es_extended/client.lua
