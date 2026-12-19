@@ -124,7 +124,7 @@ function Particle.CreateOnEntity(dict, ptfx, entity, offset, rot, scale, color, 
             RemoveParticleFxFromEntity(entity)
         end
     else
-        particle = StartNetworkedParticleFxLoopedOnEntity(ptfx, entity, offset.x, offset.y, offset.z, rot.x, rot.y, rot.z, scale, false, false, false)
+        particle = StartNetworkedParticleFxNonLoopedOnEntity(ptfx, entity, offset.x, offset.y, offset.z, rot.x, rot.y, rot.z, scale, false, false, false)
     end
     RemoveNamedPtfxAsset(dict)
     return particle

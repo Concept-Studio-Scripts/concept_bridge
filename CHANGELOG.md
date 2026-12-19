@@ -94,6 +94,7 @@
   the next animation with the same id.
 - Keep one animation loop when animations are stopped and started quickly, and none when
   nothing plays.
+- Play an effect once with `Particle.CreateOnEntity` when it is not looped. It never ended.
 
 ## [1.1.1] - 2026-10-22
 
