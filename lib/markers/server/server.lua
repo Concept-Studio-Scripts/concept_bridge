@@ -72,5 +72,9 @@ function Marker.RemoveBulk(ids)
     TriggerClientEvent("concept_bridge:Client:MarkerRemoveBulk", -1, toClient)
 end
 
+AddEventHandler('concept_bridge:Server:OnPlayerLoaded', function(src)
+    if next(Created) then TriggerClientEvent("concept_bridge:Client:MarkerBulk", src, Created) end
+end)
+
 exports("Marker", function() return Marker end)
 return Marker
