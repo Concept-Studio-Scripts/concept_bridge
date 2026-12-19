@@ -130,6 +130,7 @@ function Utility.FloatingHelpText(text, coords)
 end
 
 function Utility.Draw3DHelpText(coords, text, scale)
+    scale = scale or 0.35
     local onScreen, x, y = GetScreenCoordFromWorldCoord(coords.x, coords.y, coords.z)
     if not onScreen then return end
     local lineCount = 0
@@ -142,7 +143,7 @@ function Utility.Draw3DHelpText(coords, text, scale)
     local height = 0.06 * scale * lineCount
 
     -- Set text properties
-    SetTextScale(scale or 0.35, scale or 0.35)
+    SetTextScale(scale, scale)
     SetTextFont(4)
     SetTextProportional(true)
     SetTextColour(255, 255, 255, 215)

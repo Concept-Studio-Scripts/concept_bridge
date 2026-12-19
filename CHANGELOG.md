@@ -32,6 +32,8 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Use the 0.35 default when `Utility.Draw3DHelpText` is called without a scale, instead of
+  failing with an error.
 
 ## [1.1.1] - 2026-10-22
 
