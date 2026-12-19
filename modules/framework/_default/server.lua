@@ -101,9 +101,6 @@ Framework.RemoveJobCount = function(src, jobName)
     return true
 end
 
----@description Event handler for when a player's job changes, updates job counts accordingly
----@param src number
----@param newJobName string
 -- After a restart of the bridge the players are already online: no load event comes for them.
 CreateThread(function()
     Wait(1000) -- (the framework adapter loads after this file)
@@ -114,6 +111,9 @@ CreateThread(function()
     end
 end)
 
+---@description Event handler for when a player's job changes, updates job counts accordingly
+---@param src number
+---@param newJobName string
 AddEventHandler('concept_bridge:Server:OnPlayerJobChange', function(src, newJobName)
     local previousJob = invertedJobsRegisteredTable[src]
     if previousJob then Framework.RemoveJobCount(src, previousJob) end
