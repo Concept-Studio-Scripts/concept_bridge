@@ -28,6 +28,7 @@ function Particle.Play(dict, ptfx, pos, rot, scale, color, looped, removeAfter)
         Wait(10)
         if particle == 0 or not DoesParticleFxLoopedExist(particle) then            
             Particles[strParticle], particleAssets[strParticle] = nil, nil
+            UseParticleFxAssetNextCall(dict) -- (the looped try used the first one up)
             particle = StartParticleFxNonLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false)
             if not particle or particle == 0 then
                 RemoveNamedPtfxAsset(dict)
@@ -79,6 +80,7 @@ function Particle.Play(dict, ptfx, pos, rot, scale, color, looped, removeAfter)
         particle = StartParticleFxLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false, false)
         Wait(10)
         if not DoesParticleFxLoopedExist(particle) then            
+            UseParticleFxAssetNextCall(dict) -- (the looped try used the first one up)
             particle = StartParticleFxNonLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false)
             if not particle or particle == 0 then
                 RemoveNamedPtfxAsset(dict)
