@@ -74,6 +74,7 @@
 - Return false from the qb-inventory `AddStashItems` when any item was refused.
 - Return the real label from the qb-inventory `GetItemBySlot`.
 - Return true from the qb-inventory `RegisterShop` for a new shop.
+- Open a stash that was not registered with qb-inventory v1, using the default size.
 
 ## [1.1.1] - 2026-10-22
 
