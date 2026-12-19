@@ -118,6 +118,7 @@
 - Run menu options that use `event` or `serverEvent` with qb-menu.
 - Show error and success notifications as such with the default provider.
 - Show a list of props in the lation_ui progress bar.
+- Find the closest door on qb-doorlock servers that have double doors.
 
 ## [1.1.1] - 2026-10-22
 
