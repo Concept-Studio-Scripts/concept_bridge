@@ -109,6 +109,7 @@
 - Return 0 for a skill that OT_skills does not know.
 - Give XP to OT_skills with `Skills.AddXP`.
 - Give XP to evolent_skills with `Skills.AddXP`.
+- Give XP to pickle_xp with `Skills.AddXP`.
 
 ## [1.1.1] - 2026-10-22
 
