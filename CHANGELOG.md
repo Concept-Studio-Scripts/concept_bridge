@@ -32,6 +32,7 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Count the jobs of players who are online when the bridge restarts.
 
 ## [1.1.1] - 2026-10-22
 
