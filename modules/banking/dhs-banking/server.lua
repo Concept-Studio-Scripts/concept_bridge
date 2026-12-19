@@ -59,10 +59,10 @@ Banking.RemoveAccountMoney = function(account, amount, reason)
     local businessId = ResolveBusinessId(account)
     if not businessId then return false end
     reason = reason or 'Concept Bridge withdrawal'
-    local row = MySQL.single.await('SELECT balance FROM business_accounts WHERE id = ?', { businessId })
-    if not row or (tonumber(row.balance) or 0) < amount then return false end
-    MySQL.update.await('UPDATE business_accounts SET balance = balance - ? WHERE id = ?', { amount, businessId })
-    return true
+    -- check and withdraw in one statement: two withdrawals at once cannot both pass on the same balance
+    local changed = MySQL.update.await('UPDATE business_accounts SET balance = balance - ? WHERE id = ? AND balance >= ?',
+        { amount, businessId, amount })
+    return (tonumber(changed) or 0) > 0
 end
 
 return Banking

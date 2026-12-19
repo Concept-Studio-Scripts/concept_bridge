@@ -32,6 +32,8 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Check and withdraw DHS-BankingSim business money in one database statement, so two
+  withdrawals at the same time cannot push the account below zero.
 
 ## [1.1.1] - 2026-10-22
 
