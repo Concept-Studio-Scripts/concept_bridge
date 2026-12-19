@@ -15,7 +15,7 @@ end
 ---@return number
 function Skills.GetSkillLevel(skillName)
     local skillData = exports.OT_skills:getSkill(skillName)
-    return skillData.level or 0
+    return skillData and skillData.level or 0
 end
 
 return Skills

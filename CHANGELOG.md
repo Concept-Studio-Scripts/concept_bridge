@@ -106,6 +106,7 @@
   at its maximum level.
 - Use the maximum level of the skill in `Skills.SetSkillLevel`.
 - Return 0 from the client `Skills.GetXP` for a skill without XP, like the server.
+- Return 0 for a skill that OT_skills does not know.
 
 ## [1.1.1] - 2026-10-22
 
