@@ -57,6 +57,7 @@
 - Match the given metadata fields in the Qbox `GetItem` and `GetItemCount`. A metadata
   filter never found anything before.
 - Match the given metadata fields in the ox_core `GetItem`.
+- Send the Qbox inventory update event only after an item was really added or removed.
 
 ## [1.1.1] - 2026-10-22
 
