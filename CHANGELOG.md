@@ -114,6 +114,7 @@
 - Show the fields of a qb-input style dialog with lation_ui and return the answers by name.
 - Hide the text of qb-input password fields in the converted dialogs.
 - Keep the `default` of qb-input fields in the converted dialogs.
+- Show the options of qb-input radio fields, as a select field.
 
 ## [1.1.1] - 2026-10-22
 
