@@ -115,6 +115,7 @@
 - Hide the text of qb-input password fields in the converted dialogs.
 - Keep the `default` of qb-input fields in the converted dialogs.
 - Show the options of qb-input radio fields, as a select field.
+- Run menu options that use `event` or `serverEvent` with qb-menu.
 
 ## [1.1.1] - 2026-10-22
 
