@@ -84,7 +84,7 @@ Inventory.GetItemBySlot = function(src, slot)
     if not slotData then return {} end
     return {
         name = slotData.name,
-        label = slotData.name,
+        label = slotData.label or slotData.name,
         weight = slotData.weight,
         slot = slotData.slot,
         count = slotData.amount,
