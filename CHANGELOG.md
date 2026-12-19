@@ -77,6 +77,7 @@
 - Open a stash that was not registered with qb-inventory v1, using the default size.
 - Return the right `stack` value for qb-inventory slot items. It was the opposite.
 - Return the right `stack` value for ps-inventory slot items. It was the opposite.
+- Return the right `stack` value for qs-inventory items. It was the opposite.
 
 ## [1.1.1] - 2026-10-22
 
