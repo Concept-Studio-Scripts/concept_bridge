@@ -65,6 +65,8 @@
 - Count the jobs of players who are online when the bridge restarts.
 - Check and withdraw DHS-BankingSim business money in one database statement, so two
   withdrawals at the same time cannot push the account below zero.
+- Send a burst of built-in Discord logs in messages of ten. Discord refuses more than ten
+  at once, so all of them were lost.
 
 ## [1.1.1] - 2026-10-22
 
