@@ -113,9 +113,9 @@ end
 Inventory.AddStashItems = function(id, items)
     if type(items) ~= "table" then return false end
     if not Inventory.Version then return Inventory.Old.AddStashItems(id, items) end
-    local success = false
+    local success = next(items) ~= nil
     for _, item in pairs(items) do
-        success = qbInventory:AddItem(id, item.item, item.count or item.amount, nil, item.metadata or item.info, "concept_bridge, adding items to stash")
+        if not qbInventory:AddItem(id, item.item, item.count or item.amount, nil, item.metadata or item.info, "concept_bridge, adding items to stash") then success = false end
     end
     return success
 end

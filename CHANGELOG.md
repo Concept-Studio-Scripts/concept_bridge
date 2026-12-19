@@ -71,6 +71,7 @@
 - Put an item in the requested slot with ox_inventory.
 - Return the right `stack` value from the ox_inventory `GetItemInfo`.
 - Return false from the ox_inventory `AddStashItems` when any item was refused.
+- Return false from the qb-inventory `AddStashItems` when any item was refused.
 
 ## [1.1.1] - 2026-10-22
 
