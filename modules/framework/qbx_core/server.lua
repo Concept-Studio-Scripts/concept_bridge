@@ -113,8 +113,10 @@ end
 Framework.AddItem = function(src, item, amount, slot, metadata)
     local player = Framework.GetPlayer(src)
     if not player then return false end
+    local success = player.Functions.AddItem(item, amount, slot, metadata)
+    if not success then return false end
     TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, { action = "add", item = item, count = amount, slot = slot, metadata = metadata })
-    return player.Functions.AddItem(item, amount, slot, metadata)
+    return success
 end
 
 ---@description Removes the specified item from the player's inventory.
@@ -128,8 +130,10 @@ end
 Framework.RemoveItem = function(src, item, amount, slot, metadata)
     local player = Framework.GetPlayer(src)
     if not player then return false end
+    local success = player.Functions.RemoveItem(item, amount, slot)
+    if not success then return false end
     TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, { action = "remove", item = item, count = amount, slot = slot, metadata = metadata })
-    return player.Functions.RemoveItem(item, amount, slot)
+    return success
 end
 
 ---@description Sets the metadata for the specified item in the player's inventory.
