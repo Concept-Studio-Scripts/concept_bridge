@@ -105,6 +105,7 @@
 - Raise a skill by several levels at once when one XP reward is enough for them, and stop
   at its maximum level.
 - Use the maximum level of the skill in `Skills.SetSkillLevel`.
+- Return 0 from the client `Skills.GetXP` for a skill without XP, like the server.
 
 ## [1.1.1] - 2026-10-22
 
