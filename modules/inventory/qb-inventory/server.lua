@@ -269,7 +269,7 @@ Inventory.Old.UpdatePlate = function(oldplate, newplate)
 end
 
 Inventory.Old.OpenStash = function(src, _type, id)
-    local tbl = Inventory.Stashes[id]
+    local tbl = Inventory.Stashes[id] or {}
     TriggerClientEvent('concept_bridge:client:qb-inventory:openStash', src, id, { weight = tbl.weight or 5000, slots = tbl.slots or 20})
 end
 
