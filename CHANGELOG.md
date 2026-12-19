@@ -49,6 +49,7 @@
   player who is not loaded.
 - Start from 0 in the QBCore `AddStress` when the player has no stress value yet.
 - Send and return QBCore stress within 0 and 100, the same value that is stored.
+- Return QBCore hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
 
 ## [1.1.1] - 2026-10-22
 
