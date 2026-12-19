@@ -143,7 +143,7 @@ Framework.GetItem = function(src, item, metadata)
     local playerItems = xPlayer.getInventory()
     local repackedTable = {}
     for _, v in pairs(playerItems) do
-        if v.name == item then
+        if v.name == item and (tonumber(v.count) or 0) > 0 then
             table.insert(repackedTable, {
                 name = v.name,
                 count = v.count,
