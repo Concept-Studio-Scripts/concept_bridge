@@ -104,6 +104,7 @@
 - Stop printing a debug line on every `Math.GetOffsetFromMatrix` call.
 - Raise a skill by several levels at once when one XP reward is enough for them, and stop
   at its maximum level.
+- Use the maximum level of the skill in `Skills.SetSkillLevel`.
 
 ## [1.1.1] - 2026-10-22
 
