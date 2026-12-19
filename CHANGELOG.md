@@ -79,6 +79,7 @@
 - Return the right `stack` value for ps-inventory slot items. It was the opposite.
 - Return the right `stack` value for qs-inventory items. It was the opposite.
 - Return the right `stack` value for jpr-inventory items. It was the opposite.
+- Return the right `stack` value for codem-inventory items. It was the opposite.
 
 ## [1.1.1] - 2026-10-22
 
