@@ -62,6 +62,7 @@
 - Start from 0 in the Qbox `AddStress` when the player has no stress value yet.
 - Send and return Qbox stress within 0 and 100, the same value that is stored.
 - Return Qbox hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
+- Count the jobs of players who are online when the bridge restarts.
 
 ## [1.1.1] - 2026-10-22
 
