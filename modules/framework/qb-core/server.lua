@@ -520,10 +520,11 @@ end
 ---@param src number
 ---@param metadata table
 ---@return boolean, number|nil
-local function runMetadataSearch(src, metadata)
+local function runMetadataSearch(src, item, metadata)
+    local items = lib.require('@concept_bridge.lib.inventory.shared.provider_items')
     local inv = Framework.GetPlayerInventory(src) or {}
     for k, v in pairs(inv) do
-        if v.metadata and v.metadata == metadata then
+        if v.name == item and items.Matches(v.metadata, metadata) then
             return true, v.slot
         end
     end
@@ -541,10 +542,9 @@ Framework.RemoveItem = function(src, item, count, slot, metadata)
     local player = Framework.GetPlayer(src)
     if not player then return false end
     if metadata then
-        local found, itemSlot = runMetadataSearch(src, metadata)
-        if found then
-            slot = itemSlot
-        end
+        local found, itemSlot = runMetadataSearch(src, item, metadata)
+        if not found then return false end
+        slot = itemSlot
     end
     local success = player.Functions.RemoveItem(item, count, slot)
     if not success then return false end
