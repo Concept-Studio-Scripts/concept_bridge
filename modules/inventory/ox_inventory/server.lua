@@ -50,7 +50,7 @@ Inventory.GetItemInfo = function(item)
     return {
         name = itemData.name or "Missing Name",
         label = itemData.label or "Missing Label",
-        stack = itemData.stack or "true",
+        stack = itemData.stack ~= false,
         weight = itemData.weight or "0",
         description = itemData.description or "none",
         image = string.format("nui://ox_inventory/web/images/%s", itemData.client and itemData.client.image or string.format("%s.png", item)),

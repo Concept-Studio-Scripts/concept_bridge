@@ -69,6 +69,7 @@
   at once, so all of them were lost.
 - Send the inventory update event once per change with the default inventory.
 - Put an item in the requested slot with ox_inventory.
+- Return the right `stack` value from the ox_inventory `GetItemInfo`.
 
 ## [1.1.1] - 2026-10-22
 
