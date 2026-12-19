@@ -51,6 +51,7 @@
 - Send and return QBCore stress within 0 and 100, the same value that is stored.
 - Return QBCore hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
 - Return 0 from the QBCore `GetAccountBalance` for an account the player does not have.
+- Return the right `stack` value for QBCore items. It was the opposite.
 
 ## [1.1.1] - 2026-10-22
 

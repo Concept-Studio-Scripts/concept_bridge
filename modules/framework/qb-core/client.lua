@@ -134,7 +134,7 @@ Framework.GetItemInfo = function(item)
     local repackedTable = {
         name = itemData.name,
         label = itemData.label,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = itemData.image
@@ -238,7 +238,7 @@ Framework.GetPlayerInventory = function()
             count = v.amount or v.count,
             slot = v.slot,
             metadata = v.info or v.metadata or {},
-            stack = v.unique,
+            stack = not v.unique,
             close = v.useable,
             weight = v.weight
         })
