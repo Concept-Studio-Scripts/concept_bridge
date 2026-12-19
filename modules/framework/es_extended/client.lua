@@ -139,7 +139,7 @@ Framework.GetPlayerJobData = function()
         gradeLabel = jobData.grade_label,
         gradeRank = jobData.grade,
         boss = isBoss,
-        onDuty = jobData.onduty,
+        onDuty = jobData.onDuty,
     }
 end
 
