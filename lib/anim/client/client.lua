@@ -14,7 +14,7 @@ function Anim.Start()
             end
 
             if #idsToProcess == 0 then
-                Wait(750)
+                Anim.isUpdateLoopRunning = false -- the next Play starts it again
             else
                 for _, id in ipairs(idsToProcess) do
                     local animData = Anim.Active[id]
@@ -123,10 +123,6 @@ function Anim.Stop(id)
     end
 
     Anim.Active[id] = nil
-    local anyLeft = Anim.Active and next(Anim.Active) ~= nil
-    if not anyLeft then
-        Anim.isUpdateLoopRunning = false
-    end
     return true
 end
 
