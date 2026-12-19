@@ -56,6 +56,7 @@
   player who is not loaded.
 - Match the given metadata fields in the Qbox `GetItem` and `GetItemCount`. A metadata
   filter never found anything before.
+- Match the given metadata fields in the ox_core `GetItem`.
 
 ## [1.1.1] - 2026-10-22
 
