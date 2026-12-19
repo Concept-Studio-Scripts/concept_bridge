@@ -14,8 +14,10 @@ Doorlock.GetClosestDoor = function()
     local door = 0
     local doorDist = 1000.0
     for doorID, data in pairs(allDoors) do
-        local dist = #(pedCoords - data.objCoords)
-        if dist < doorDist then
+        -- double doors have the coordinates on their wings
+        local coords = data.objCoords or data.textCoords or (data.doors and data.doors[1] and data.doors[1].objCoords)
+        local dist = coords and #(pedCoords - coords)
+        if dist and dist < doorDist then
             door = doorID
             doorDist = dist
         end
