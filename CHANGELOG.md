@@ -39,6 +39,7 @@
 - Make `IsVehicleOwnedByPlayer` work on ESX, where the vehicle table has no `id` column.
   The returned `id` is the plate.
 - Return an empty list from the ESX `GetOwnedVehicles` while the player is not loaded.
+- Respect the required count in the ESX `HasItem`.
 
 ## [1.1.1] - 2026-10-22
 

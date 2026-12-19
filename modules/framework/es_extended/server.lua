@@ -185,9 +185,9 @@ end
 --- @param src number
 --- @param item string
 --- @return boolean
-Framework.HasItem = function(src, item)
+Framework.HasItem = function(src, item, requiredCount)
     local getCount = Framework.GetItemCount(src, item, nil)
-    return getCount > 0
+    return getCount >= (requiredCount or 1)
 end
 
 ---@description Returns the entire inventory of the player as a table.
