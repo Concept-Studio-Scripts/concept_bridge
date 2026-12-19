@@ -21,7 +21,7 @@ end
 ---@return boolean
 Inventory.AddItem = function(src, item, count, slot, metadata)
     if not ox_inventory:CanCarryItem(src, item, count, metadata) then return false end
-    local success = ox_inventory:AddItem(src, item, count, metadata)
+    local success = ox_inventory:AddItem(src, item, count, metadata, slot)
     if not success then return false end
     TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, {action = "add", item = item, count = count, slot = slot, metadata = metadata})
     return success
