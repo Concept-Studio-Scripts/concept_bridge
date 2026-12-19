@@ -19,7 +19,7 @@ Inventory.GetItemInfo = function(item)
     return {
         name = itemData.name,
         label = itemData.label,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = Inventory.GetImagePath(itemData.name)

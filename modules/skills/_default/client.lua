@@ -71,8 +71,8 @@ end
 function Skills.GetXP(skillName)
     if not skillName then return 0 end
     local plyrSkills = Bridge.Framework.GetPlayerMetaData("concept_bridge_skills")
-    if not plyrSkills or not plyrSkills[skillName] then return 1 end
-    return plyrSkills[skillName].currentXP or 1
+    if not plyrSkills or not plyrSkills[skillName] then return 0 end
+    return plyrSkills[skillName].currentXP or 0
 end
 
 return Skills

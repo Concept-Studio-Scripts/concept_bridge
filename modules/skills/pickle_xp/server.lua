@@ -45,4 +45,6 @@ function Skills.RemoveXp(src, skillName, amount)
     return true
 end
 
+Skills.AddXP = Skills.AddXp -- the name the built-in skills use
+
 return Skills

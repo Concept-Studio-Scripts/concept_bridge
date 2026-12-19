@@ -21,7 +21,7 @@ end
 ---@return boolean
 Inventory.AddItem = function(src, item, count, slot, metadata)
     if not ox_inventory:CanCarryItem(src, item, count, metadata) then return false end
-    local success = ox_inventory:AddItem(src, item, count, metadata)
+    local success = ox_inventory:AddItem(src, item, count, metadata, slot)
     if not success then return false end
     TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, {action = "add", item = item, count = count, slot = slot, metadata = metadata})
     return success
@@ -50,7 +50,7 @@ Inventory.GetItemInfo = function(item)
     return {
         name = itemData.name or "Missing Name",
         label = itemData.label or "Missing Label",
-        stack = itemData.stack or "true",
+        stack = itemData.stack ~= false,
         weight = itemData.weight or "0",
         description = itemData.description or "none",
         image = string.format("nui://ox_inventory/web/images/%s", itemData.client and itemData.client.image or string.format("%s.png", item)),
@@ -132,9 +132,9 @@ end
 ---@return boolean
 Inventory.AddStashItems = function(id, items)
     if type(items) ~= "table" then return false end
-    local success = false
+    local success = next(items) ~= nil
     for _, v in pairs(items) do
-        success = ox_inventory:AddItem(id, v.item, v.count or v.amount, v.metadata or v.info or {})
+        if not ox_inventory:AddItem(id, v.item, v.count or v.amount, v.metadata or v.info or {}) then success = false end
     end
     return success
 end

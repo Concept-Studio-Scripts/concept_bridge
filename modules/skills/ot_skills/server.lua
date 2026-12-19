@@ -16,7 +16,7 @@ end
 ---@return number
 function Skills.GetSkillLevel(src, skillName)
     local skillData = exports.OT_skills:getSkill(src, skillName)
-    return skillData.level or 0
+    return skillData and skillData.level or 0
 end
 
 ---This will add xp to the passed skill name.
@@ -45,5 +45,7 @@ function Skills.RemoveXp(src, skillName, amount)
     exports.OT_skills:removeXP(src, skillName, amount)
     return true
 end
+
+Skills.AddXP = Skills.AddXp -- the name the built-in skills use
 
 return Skills

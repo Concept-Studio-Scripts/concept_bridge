@@ -25,6 +25,8 @@ function OxToQBMenu(id, menu)
                 event = "concept_bridge:client:MenuCallback",
                 args = {id = id, selected = i, args = v.args, onSelect = v.onSelect},
             }
+        elseif v.event or v.serverEvent then
+            button.params = {event = v.event or v.serverEvent, isServer = not v.event, args = v.args}
         else
             button.params = {} -- should fix nil errors when no onSelect is provided
         end

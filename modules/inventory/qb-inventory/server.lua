@@ -84,12 +84,12 @@ Inventory.GetItemBySlot = function(src, slot)
     if not slotData then return {} end
     return {
         name = slotData.name,
-        label = slotData.name,
+        label = slotData.label or slotData.name,
         weight = slotData.weight,
         slot = slotData.slot,
         count = slotData.amount,
         metadata = slotData.info,
-        stack = slotData.unique,
+        stack = not slotData.unique,
         description = slotData.description
     }
 end
@@ -113,9 +113,9 @@ end
 Inventory.AddStashItems = function(id, items)
     if type(items) ~= "table" then return false end
     if not Inventory.Version then return Inventory.Old.AddStashItems(id, items) end
-    local success = false
+    local success = next(items) ~= nil
     for _, item in pairs(items) do
-        success = qbInventory:AddItem(id, item.item, item.count or item.amount, nil, item.metadata or item.info, "concept_bridge, adding items to stash")
+        if not qbInventory:AddItem(id, item.item, item.count or item.amount, nil, item.metadata or item.info, "concept_bridge, adding items to stash") then success = false end
     end
     return success
 end
@@ -228,6 +228,7 @@ Inventory.RegisterShop = function(shopTitle, inventory, shopCoords, shopGroups)
     end
     Inventory.ShopData[shopTitle] = { inventory = repackedShopItems, coords = shopCoords, groups = shopGroups }
     qbInventory:CreateShop({ name = shopTitle, label = shopTitle, coords = shopCoords, items = repackedShopItems, })
+    return true
 end
 
 ---@description This will open a players inventory, used for admin purposes and stuff.
@@ -269,7 +270,7 @@ Inventory.Old.UpdatePlate = function(oldplate, newplate)
 end
 
 Inventory.Old.OpenStash = function(src, _type, id)
-    local tbl = Inventory.Stashes[id]
+    local tbl = Inventory.Stashes[id] or {}
     TriggerClientEvent('concept_bridge:client:qb-inventory:openStash', src, id, { weight = tbl.weight or 5000, slots = tbl.slots or 20})
 end
 

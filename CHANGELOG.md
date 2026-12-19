@@ -32,6 +32,93 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Return the label, weight and image from the ESX server `GetItemInfo`. It was empty for
+  every item.
+- Return the right `stack` value for one_inventory items. It was the opposite.
+- Do not leave an entity behind when the player walks away while its model is loading.
+- Make `IsVehicleOwnedByPlayer` work on ESX, where the vehicle table has no `id` column.
+  The returned `id` is the plate.
+- Return an empty list from the ESX `GetOwnedVehicles` while the player is not loaded.
+- Respect the required count in the ESX `HasItem`.
+- Return no row from the ESX `GetItem` when the player has none of the item.
+- Fill `onDuty` in the ESX server job data.
+- Fill `onDuty` in the ESX client job data.
+- Match the given metadata fields in the QBCore `GetItem` and `GetItemCount`. A metadata
+  filter never found anything before.
+- Use query parameters in the QBCore owned-vehicle lookups, and return nothing for a
+  player who is not loaded.
+- Start from 0 in the QBCore `AddStress` when the player has no stress value yet.
+- Send and return QBCore stress within 0 and 100, the same value that is stored.
+- Return QBCore hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
+- Return 0 from the QBCore `GetAccountBalance` for an account the player does not have.
+- Return the right `stack` value for QBCore items. It was the opposite.
+- Use query parameters in the Qbox owned-vehicle lookups, and return nothing for a
+  player who is not loaded.
+- Match the given metadata fields in the Qbox `GetItem` and `GetItemCount`. A metadata
+  filter never found anything before.
+- Match the given metadata fields in the ox_core `GetItem`.
+- Send the Qbox inventory update event only after an item was really added or removed.
+- Return nothing from the Qbox `GetPlayerGang` while the player is not loaded.
+- Start from 0 in the Qbox `AddStress` when the player has no stress value yet.
+- Send and return Qbox stress within 0 and 100, the same value that is stored.
+- Return Qbox hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
+- Count the jobs of players who are online when the bridge restarts.
+- Check and withdraw DHS-BankingSim business money in one database statement, so two
+  withdrawals at the same time cannot push the account below zero.
+- Send a burst of built-in Discord logs in messages of ten. Discord refuses more than ten
+  at once, so all of them were lost.
+- Send the inventory update event once per change with the default inventory.
+- Put an item in the requested slot with ox_inventory.
+- Return the right `stack` value from the ox_inventory `GetItemInfo`.
+- Return false from the ox_inventory `AddStashItems` when any item was refused.
+- Return false from the qb-inventory `AddStashItems` when any item was refused.
+- Return the real label from the qb-inventory `GetItemBySlot`.
+- Return true from the qb-inventory `RegisterShop` for a new shop.
+- Open a stash that was not registered with qb-inventory v1, using the default size.
+- Return the right `stack` value for qb-inventory slot items. It was the opposite.
+- Return the right `stack` value for ps-inventory slot items. It was the opposite.
+- Return the right `stack` value for qs-inventory items. It was the opposite.
+- Return the right `stack` value for jpr-inventory items. It was the opposite.
+- Return the right `stack` value for codem-inventory items. It was the opposite.
+- Remove server-created entities from the clients when their script stops or
+  `DestroyBulk` is called. They stayed in the world.
+- Forget deleted server entities, so a stopping script no longer deletes an id that
+  another script uses by then.
+- Respect `heading` in `ServerEntity.CreateBulk`.
+- Turn a spawned entity at once when its `rotation` or `heading` is updated.
+- Send the existing server markers to players who join later.
+- Remove server markers when the script that made them stops.
+- Send the markers of `Marker.CreateBulk` in one event. It sent one event per marker and
+  then a bulk event that clients could not use.
+- Keep the animation loop running when an `onComplete` function fails, and let it start
+  the next animation with the same id.
+- Keep one animation loop when animations are stopped and started quickly, and none when
+  nothing plays.
+- Play an effect once with `Particle.CreateOnEntity` when it is not looped. It never ended.
+- Show effects that cannot loop in `Particle.Play`.
+- Apply the colour to looped particle effects.
+- Delete props that are stuck to the player in `Utility.ReloadSkin`.
+- Take off props that a restored look does not have in `Utility.SetEntitySkinData`.
+- Use the 0.35 default when `Utility.Draw3DHelpText` is called without a scale, instead of
+  failing with an error.
+- Stop printing a debug line on every `Math.GetOffsetFromMatrix` call.
+- Raise a skill by several levels at once when one XP reward is enough for them, and stop
+  at its maximum level.
+- Use the maximum level of the skill in `Skills.SetSkillLevel`.
+- Return 0 from the client `Skills.GetXP` for a skill without XP, like the server.
+- Return 0 for a skill that OT_skills does not know.
+- Give XP to OT_skills with `Skills.AddXP`.
+- Give XP to evolent_skills with `Skills.AddXP`.
+- Give XP to pickle_xp with `Skills.AddXP`.
+- Return the answers of a qb-input style dialog shown with ox_lib. They were empty.
+- Show the fields of a qb-input style dialog with lation_ui and return the answers by name.
+- Hide the text of qb-input password fields in the converted dialogs.
+- Keep the `default` of qb-input fields in the converted dialogs.
+- Show the options of qb-input radio fields, as a select field.
+- Run menu options that use `event` or `serverEvent` with qb-menu.
+- Show error and success notifications as such with the default provider.
+- Show a list of props in the lation_ui progress bar.
+- Find the closest door on qb-doorlock servers that have double doors.
 
 ## [1.1.1] - 2026-10-22
 

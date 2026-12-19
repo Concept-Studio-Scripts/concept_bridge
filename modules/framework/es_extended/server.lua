@@ -143,7 +143,7 @@ Framework.GetItem = function(src, item, metadata)
     local playerItems = xPlayer.getInventory()
     local repackedTable = {}
     for _, v in pairs(playerItems) do
-        if v.name == item then
+        if v.name == item and (tonumber(v.count) or 0) > 0 then
             table.insert(repackedTable, {
                 name = v.name,
                 count = v.count,
@@ -160,9 +160,9 @@ end
 --- @param item string
 --- @return table {name, label, stack, weight, description, image}
 Framework.GetItemInfo = function(item)
-    local items = Framework.ItemList()
+    local items = Framework.ItemList().Items
     if not items[item] then return {} end
-    return {name = item, label = items[item].label, stack = false, weight = items[item].weight, description = items[item].description, image = items[item].image}
+    return {name = item, label = items[item].label, stack = true, weight = items[item].weight, description = items[item].description, image = items[item].image}
 end
 
 ---@description This will return the count of the item in the players inventory, if not found will return 0.
@@ -185,9 +185,9 @@ end
 --- @param src number
 --- @param item string
 --- @return boolean
-Framework.HasItem = function(src, item)
+Framework.HasItem = function(src, item, requiredCount)
     local getCount = Framework.GetItemCount(src, item, nil)
-    return getCount > 0
+    return getCount >= (requiredCount or 1)
 end
 
 ---@description Returns the entire inventory of the player as a table.
@@ -411,7 +411,7 @@ Framework.GetPlayerJobData = function(src)
         gradeLabel = job.grade_label,
         gradeRank = job.grade,
         boss = isBoss,
-        onDuty = job.onduty,
+        onDuty = job.onDuty,
     }
 end
 
@@ -579,7 +579,8 @@ end
 --- @return table
 Framework.GetOwnedVehicles = function(src)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT vehicle, plate FROM owned_vehicles WHERE owner = '" .. citizenId .. "'")
+    if not citizenId then return {} end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM owned_vehicles WHERE owner = ?', { citizenId })
     local vehicles = {}
     for i = 1, #result do
         local vehicle = result[i].vehicle
@@ -593,16 +594,16 @@ end
 ---@description Returns a table of owned vehicles for the player. format is {id = id, vehicle = model, plate = plate}
 ---@param src number
 ---@param plate string
----@return table
+---@return table|false
 Framework.IsVehicleOwnedByPlayer = function(src, plate)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT id, vehicle, plate FROM owned_vehicles WHERE owner = '" .. citizenId .. "' AND plate = '" .. plate .. "'")
+    if not citizenId then return false end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM owned_vehicles WHERE owner = ? AND plate = ?', { citizenId, plate })
     if not result[1] then return false end
 
-    local id = result[1].id
     local vehicle = result[1].vehicle
     local model = json.decode(vehicle).model
-    return { id = id, vehicle = model, plate = plate }
+    return { id = plate, vehicle = model, plate = plate } -- (the plate is the key of owned_vehicles)
 end
 
 ---@description Registers a usable item with a callback function.

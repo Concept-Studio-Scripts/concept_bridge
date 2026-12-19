@@ -113,8 +113,10 @@ end
 Framework.AddItem = function(src, item, amount, slot, metadata)
     local player = Framework.GetPlayer(src)
     if not player then return false end
+    local success = player.Functions.AddItem(item, amount, slot, metadata)
+    if not success then return false end
     TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, { action = "add", item = item, count = amount, slot = slot, metadata = metadata })
-    return player.Functions.AddItem(item, amount, slot, metadata)
+    return success
 end
 
 ---@description Removes the specified item from the player's inventory.
@@ -128,8 +130,10 @@ end
 Framework.RemoveItem = function(src, item, amount, slot, metadata)
     local player = Framework.GetPlayer(src)
     if not player then return false end
+    local success = player.Functions.RemoveItem(item, amount, slot)
+    if not success then return false end
     TriggerClientEvent("concept_bridge:client:inventory:updateInventory", src, { action = "remove", item = item, count = amount, slot = slot, metadata = metadata })
-    return player.Functions.RemoveItem(item, amount, slot)
+    return success
 end
 
 ---@description Sets the metadata for the specified item in the player's inventory.
@@ -156,7 +160,7 @@ Framework.GetItem = function(src, item, metadata)
     if not player then return { } end
     local repackedTable = {}
     for _, v in pairs(player.PlayerData.items) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             repackedTable[#repackedTable + 1] = {
                 name = v.name,
                 count = v.amount or v.count,
@@ -180,7 +184,7 @@ Framework.GetItemCount = function(src, item, metadata)
     local playerInventory = player.PlayerData.items
     local count = 0
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             count = count + (v.amount or v.count)
         end
     end
@@ -248,8 +252,9 @@ Framework.AddStress = function(src, value)
     local player = Framework.GetPlayer(src)
     if not player then return end
     local playerData = player.PlayerData
-    local newStress = playerData.metadata.stress + value
-    player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
+    local newStress = (playerData.metadata.stress or 0) + value
+    newStress = lib.math.clamp(newStress, 0, 100)
+    player.Functions.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
 end
@@ -263,7 +268,8 @@ Framework.RemoveStress = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newStress = (playerData.metadata.stress or 0) - value
-    player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
+    newStress = lib.math.clamp(newStress, 0, 100)
+    player.Functions.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
 end
@@ -277,7 +283,8 @@ Framework.AddHunger = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newHunger = (playerData.metadata.hunger or 0) + value
-    player.Functions.SetMetaData('hunger', lib.math.clamp(newHunger, 0, 100))
+    newHunger = lib.math.clamp(newHunger, 0, 100)
+    player.Functions.SetMetaData('hunger', newHunger)
     --TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newHunger
 end
@@ -291,7 +298,8 @@ Framework.AddThirst = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newThirst = (playerData.metadata.thirst or 0) + value
-    player.Functions.SetMetaData('thirst', lib.math.clamp(newThirst, 0, 100))
+    newThirst = lib.math.clamp(newThirst, 0, 100)
+    player.Functions.SetMetaData('thirst', newThirst)
     --TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newThirst
 end
@@ -361,8 +369,9 @@ end
 ---@param src number
 ---@return string | nil
 Framework.GetPlayerGang = function(src)
-    local player = Framework.GetPlayer(src).PlayerData
-    return player.gang.name
+    local player = Framework.GetPlayer(src)
+    if not player then return end
+    return player.PlayerData.gang.name
 end
 
 ---@description This will get a table of player sources that have the specified job name.
@@ -482,7 +491,8 @@ end
 ---@return table
 Framework.GetOwnedVehicles = function(src)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT vehicle, plate FROM player_vehicles WHERE citizenid = '" .. citizenId .. "'")
+    if not citizenId then return {} end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM player_vehicles WHERE citizenid = ?', { citizenId })
     local vehicles = {}
     for i = 1, #result do
         local vehicle = result[i].vehicle
@@ -495,10 +505,11 @@ end
 ---@description Returns a table of owned vehicles for the player. format is {id = id, vehicle = model, plate = plate}
 ---@param src number
 ---@param plate string
----@return table
+---@return table|false
 Framework.IsVehicleOwnedByPlayer = function(src, plate)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT id, vehicle, plate FROM player_vehicles WHERE citizenid = '" .. citizenId .. "' AND plate = '" .. plate .. "'")
+    if not citizenId then return false end
+    local result = MySQL.Sync.fetchAll('SELECT id, vehicle, plate FROM player_vehicles WHERE citizenid = ? AND plate = ?', { citizenId, plate })
     if not result[1] then return false end
 
     local id = result[1].id

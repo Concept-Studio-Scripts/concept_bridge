@@ -101,6 +101,16 @@ Framework.RemoveJobCount = function(src, jobName)
     return true
 end
 
+-- After a restart of the bridge the players are already online: no load event comes for them.
+CreateThread(function()
+    Wait(1000) -- (the framework adapter loads after this file)
+    if not Framework.GetPlayers or not Framework.GetPlayerJobData then return end
+    for _, src in pairs(Framework.GetPlayers() or {}) do
+        local job = not invertedJobsRegisteredTable[src] and Framework.GetPlayerJobData(src)
+        if job then Framework.AddJobCount(src, job.jobName) end
+    end
+end)
+
 ---@description Event handler for when a player's job changes, updates job counts accordingly
 ---@param src number
 ---@param newJobName string

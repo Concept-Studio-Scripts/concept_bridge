@@ -6,7 +6,7 @@ function QBTypeToOxType(_type)
     elseif _type == "number" then
         return "number"
     elseif _type == "radio" then
-        return "checkbox"
+        return "select"
     elseif _type == "checkbox" then
         return "checkbox"
     elseif _type == "select" then
@@ -21,10 +21,12 @@ function QBToOxInput(data)
             label = v.text,
             name = i,
             type = QBTypeToOxType(v.type),
+            password = v.type == "password" or nil,
             required = v.isRequired,
-            default = v.placeholder,
+            default = v.default,
+            placeholder = v.placeholder,
         }
-        if v.type == "select" then
+        if v.type == "select" or v.type == "radio" then
             input.options = {}
             for i, v in pairs(v.options) do
                 table.insert(input.options, {value = v.value, label = v.text})

@@ -21,7 +21,8 @@ function ServerEntity.New(id, entityType, model, coords, rotation, args)
     local invoking = GetInvokingResource() or "concept_bridge"
     self.invoked = invoking
     Invoked[invoking] = Invoked[invoking] or {}
-    table.insert(Invoked[invoking], self)
+    ServerEntity.Remove(self.id) -- (an id used again belongs to the new owner)
+    Invoked[invoking][self.id] = self
 
     ServerEntity.Add(self)
     return self
@@ -37,7 +38,7 @@ function ServerEntity.CreateBulk(entities)
     local createdEntities = {}
     for _, entityData in pairs(entities) do
         local id = entityData.id or lib.string.random('................')
-        local entity =  ServerEntity.New(id, entityData.entityType, entityData.model, entityData.coords, entityData.rotation, entityData)
+        local entity =  ServerEntity.New(id, entityData.entityType, entityData.model, entityData.coords, entityData.rotation or vector3(0.0, 0.0, entityData.heading or 0.0), entityData)
         createdEntities[id] = entity
     end
     TriggerClientEvent("concept_bridge:client:CreateEntities", -1, createdEntities)
@@ -54,11 +55,15 @@ end
 ServerEntity.Delete = ServerEntity.Destroy
 
 function ServerEntity.DestroyBulk(entityDatas)
+    local removed = {}
     for _, entityData in pairs(entityDatas) do
+        removed[#removed + 1] = entityData
+    end
+    for _, entityData in ipairs(removed) do
         ServerEntity.Remove(entityData.id)
     end
-    print("[ServerEntity] DestroyBulk: Removed", #entityDatas, "entities")
-    TriggerClientEvent("concept_bridge:client:DeleteBulk", -1, entityDatas)
+    print("[ServerEntity] DestroyBulk: Removed", #removed, "entities")
+    TriggerClientEvent("concept_bridge:client:DeleteBulk", -1, removed)
 end
 
 function ServerEntity.Get(id)
@@ -70,6 +75,8 @@ function ServerEntity.Add(self)
 end
 
 function ServerEntity.Remove(id)
+    local entity = Entities[id]
+    if entity and Invoked[entity.invoked] then Invoked[entity.invoked][id] = nil end
     Entities[id] = nil
 end
 

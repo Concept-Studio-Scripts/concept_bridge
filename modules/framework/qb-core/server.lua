@@ -114,7 +114,7 @@ Framework.GetItem = function(src, item, metadata)
     local playerInventory = playerData.items
     local repackedTable = {}
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             table.insert(repackedTable, {
                 name = v.name,
                 count = v.amount or v.count,
@@ -135,7 +135,7 @@ Framework.GetItemInfo = function(item)
     local repackedTable = {
         name = itemData.name,
         label = itemData.label,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = itemData.image
@@ -156,7 +156,7 @@ Framework.GetItemCount = function(src, item, metadata)
     local playerInventory = playerData.items
     local count = 0
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             count = count + (v.amount or v.count)
         end
     end
@@ -222,7 +222,7 @@ Framework.GetItemBySlot = function(src, slot)
                 count = v.amount or v.count,
                 metadata = v.info,
                 slot = v.slot,
-                stack = v.unique or false,
+                stack = not v.unique,
                 description = v.description or "none",
             }
         end
@@ -258,8 +258,9 @@ Framework.AddStress = function(src, value)
     local player = Framework.GetPlayer(src)
     if not player then return end
     local playerData = player.PlayerData
-    local newStress = playerData.metadata.stress + value
-    player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
+    local newStress = (playerData.metadata.stress or 0) + value
+    newStress = lib.math.clamp(newStress, 0, 100)
+    player.Functions.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
 end
@@ -273,7 +274,8 @@ Framework.RemoveStress = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newStress = (playerData.metadata.stress or 0) - value
-    player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
+    newStress = lib.math.clamp(newStress, 0, 100)
+    player.Functions.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
 end
@@ -287,7 +289,8 @@ Framework.AddHunger = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newHunger = (playerData.metadata.hunger or 0) + value
-    player.Functions.SetMetaData('hunger', lib.math.clamp(newHunger, 0, 100))
+    newHunger = lib.math.clamp(newHunger, 0, 100)
+    player.Functions.SetMetaData('hunger', newHunger)
     TriggerClientEvent('hud:client:UpdateNeeds', src, newHunger, playerData.metadata.thirst)
     return newHunger
 end
@@ -301,7 +304,8 @@ Framework.AddThirst = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newThirst = (playerData.metadata.thirst or 0) + value
-    player.Functions.SetMetaData('thirst', lib.math.clamp(newThirst, 0, 100))
+    newThirst = lib.math.clamp(newThirst, 0, 100)
+    player.Functions.SetMetaData('thirst', newThirst)
     TriggerClientEvent('hud:client:UpdateNeeds', src, playerData.metadata.hunger, newThirst)
     return newThirst
 end
@@ -490,13 +494,13 @@ end
 ---@description This will remove money based on the type of account (money/bank)
 ---@param src number
 ---@param _type string
----@return string | nil
+---@return number | nil
 Framework.GetAccountBalance = function(src, _type)
     local player = Framework.GetPlayer(src)
     if not player then return 0 end
     local playerData = player.PlayerData
     if _type == 'money' then _type = 'cash' end
-    return playerData.money[_type]
+    return tonumber(playerData.money[_type]) or 0
 end
 
 ---@description This will add an item, and return true or false based on success
@@ -572,7 +576,7 @@ Framework.GetItemInfo = function(item)
     return {
         name = itemData.name,
         label = itemData.label or itemData.name,
-        stack = itemData.unique,
+        stack = not itemData.unique,
         weight = itemData.weight,
         description = itemData.description,
         image = itemData.image
@@ -592,7 +596,7 @@ Framework.GetItemCount = function(src, item, metadata)
     local playerInventory = playerData.items
     local count = 0
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             count = count + (v.amount or v.count)
         end
     end
@@ -614,7 +618,8 @@ end
 ---@return table
 Framework.GetOwnedVehicles = function(src)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT vehicle, plate FROM player_vehicles WHERE citizenid = '" .. citizenId .. "'")
+    if not citizenId then return {} end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM player_vehicles WHERE citizenid = ?', { citizenId })
     local vehicles = {}
     for i = 1, #result do
         local vehicle = result[i].vehicle
@@ -627,10 +632,11 @@ end
 ---@description Returns a table of owned vehicles for the player. format is {id = id, vehicle = model, plate = plate}
 ---@param src number
 ---@param plate string
----@return table
+---@return table|false
 Framework.IsVehicleOwnedByPlayer = function(src, plate)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT id, vehicle, plate FROM player_vehicles WHERE citizenid = '" .. citizenId .. "' AND plate = '" .. plate .. "'")
+    if not citizenId then return false end
+    local result = MySQL.Sync.fetchAll('SELECT id, vehicle, plate FROM player_vehicles WHERE citizenid = ? AND plate = ?', { citizenId, plate })
     if not result[1] then return false end
 
     local id = result[1].id

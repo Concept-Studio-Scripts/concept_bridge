@@ -717,7 +717,7 @@ Framework.GetItem = function(src, item, metadata)
     if not ok or type(items) ~= 'table' then return {} end
     local repackedTable = {}
     for _, v in pairs(items) do
-        if type(v) == 'table' and v.name == item and (not metadata or v.metadata == metadata) then
+        if type(v) == 'table' and v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.metadata, metadata)) then
             repackedTable[#repackedTable + 1] = {
                 name = v.name,
                 count = v.count or v.amount,

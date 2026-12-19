@@ -95,7 +95,11 @@ function Utility.SetEntitySkinData(entity, skinData)
         SetPedComponentVariation(entity, i, skinData.clothing[i][1], skinData.clothing[i][2], 0)
     end
     for i = 0, 13 do
-        SetPedPropIndex(entity, i, skinData.props[i][1], skinData.props[i][2], false)
+        if skinData.props[i][1] < 0 then
+            ClearPedProp(entity, i)
+        else
+            SetPedPropIndex(entity, i, skinData.props[i][1], skinData.props[i][2], false)
+        end
     end
     return true
 end
@@ -106,7 +110,7 @@ function Utility.ReloadSkin()
     Utility.SetEntitySkinData(ped, skinData)
     local poolObject = GetGamePool("CObject")
     for _, props in pairs(poolObject) do
-        if IsEntityAttachedToEntity(ped, props) then
+        if IsEntityAttachedToEntity(props, ped) then
             SetEntityAsMissionEntity(props, true, true)
             DeleteObject(props)
             DeleteEntity(props)
@@ -130,6 +134,7 @@ function Utility.FloatingHelpText(text, coords)
 end
 
 function Utility.Draw3DHelpText(coords, text, scale)
+    scale = scale or 0.35
     local onScreen, x, y = GetScreenCoordFromWorldCoord(coords.x, coords.y, coords.z)
     if not onScreen then return end
     local lineCount = 0
@@ -142,7 +147,7 @@ function Utility.Draw3DHelpText(coords, text, scale)
     local height = 0.06 * scale * lineCount
 
     -- Set text properties
-    SetTextScale(scale or 0.35, scale or 0.35)
+    SetTextScale(scale, scale)
     SetTextFont(4)
     SetTextProportional(true)
     SetTextColour(255, 255, 255, 215)

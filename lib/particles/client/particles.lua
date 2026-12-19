@@ -22,12 +22,14 @@ function Particle.Play(dict, ptfx, pos, rot, scale, color, looped, removeAfter)
     removeAfter = removeAfter or 5000
     if looped then
         particle = StartParticleFxLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false, false)
+        SetParticleFxLoopedColour(particle, color.x, color.y, color.z, false)
         local strParticle = tostring(particle)
         Particles[strParticle] = particle
         particleAssets[strParticle] = dict
         Wait(10)
         if particle == 0 or not DoesParticleFxLoopedExist(particle) then            
             Particles[strParticle], particleAssets[strParticle] = nil, nil
+            UseParticleFxAssetNextCall(dict) -- (the looped try used the first one up)
             particle = StartParticleFxNonLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false)
             if not particle or particle == 0 then
                 RemoveNamedPtfxAsset(dict)
@@ -70,6 +72,7 @@ function Particle.Play(dict, ptfx, pos, rot, scale, color, looped, removeAfter)
                         if asset then RemoveNamedPtfxAsset(asset) end
                         break
                     end
+                    SetParticleFxLoopedColour(particle, color.x, color.y, color.z, false)
                     Particles[strParticle] = particle
                 end
             end)     
@@ -79,6 +82,7 @@ function Particle.Play(dict, ptfx, pos, rot, scale, color, looped, removeAfter)
         particle = StartParticleFxLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false, false)
         Wait(10)
         if not DoesParticleFxLoopedExist(particle) then            
+            UseParticleFxAssetNextCall(dict) -- (the looped try used the first one up)
             particle = StartParticleFxNonLoopedAtCoord(ptfx, pos.x, pos.y, pos.z, rot.x, rot.y, rot.z, scale, false, false, false)
             if not particle or particle == 0 then
                 RemoveNamedPtfxAsset(dict)
@@ -119,12 +123,13 @@ function Particle.CreateOnEntity(dict, ptfx, entity, offset, rot, scale, color, 
     local particle = nil
     if looped then
         particle = StartNetworkedParticleFxLoopedOnEntity(ptfx, entity, offset.x, offset.y, offset.z, rot.x, rot.y, rot.z, scale, false, false, false)
+        SetParticleFxLoopedColour(particle, color.x, color.y, color.z, false)
         if loopLength then
             Wait(loopLength)
             RemoveParticleFxFromEntity(entity)
         end
     else
-        particle = StartNetworkedParticleFxLoopedOnEntity(ptfx, entity, offset.x, offset.y, offset.z, rot.x, rot.y, rot.z, scale, false, false, false)
+        particle = StartNetworkedParticleFxNonLoopedOnEntity(ptfx, entity, offset.x, offset.y, offset.z, rot.x, rot.y, rot.z, scale, false, false, false)
     end
     RemoveNamedPtfxAsset(dict)
     return particle
@@ -137,6 +142,7 @@ function Particle.CreateOnEntityBone(dict, ptfx, entity, bone,  offset, rot, sca
     local particle = nil
     if looped then
         particle = StartNetworkedParticleFxLoopedOnEntityBone(ptfx, entity, offset.x, offset.y, offset.z, rot.x, rot.y, rot.z, bone, scale, false, false, false)
+        SetParticleFxLoopedColour(particle, color.x, color.y, color.z, false)
         if loopLength then
             Wait(loopLength)
             RemoveParticleFxFromEntity(entity)

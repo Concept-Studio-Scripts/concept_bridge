@@ -122,9 +122,11 @@ function Skills.AddXP(src, skillName, xp)
     currentXP = currentXP + xp
 
     local xpNeeded = Skills.GetXPRequiredForLevel(oldLevel + 1)
-    if currentXP >= xpNeeded then
+    local maxLevel = Skills.All[skillName] and Skills.All[skillName].maxLevel or 99
+    while oldLevel < maxLevel and currentXP >= xpNeeded do
         currentXP = currentXP - xpNeeded
         oldLevel = oldLevel + 1
+        xpNeeded = Skills.GetXPRequiredForLevel(oldLevel + 1)
     end
 
     skill.level = oldLevel
@@ -147,7 +149,8 @@ function Skills.SetSkillLevel(src, skillName, level)
     local playerSkills = Framework.GetPlayerMetadata(src, "concept_bridge_skills") or {}
     local skill = playerSkills[skillName] or table.clone(defaultSkills)
 
-    level = math.min(math.max(1, level), 99)
+    local maxLevel = Skills.All[skillName] and Skills.All[skillName].maxLevel or 99
+    level = math.min(math.max(1, level), maxLevel)
     skill.level = level
     skill.currentXP = 0
 
