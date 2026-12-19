@@ -110,6 +110,7 @@
 - Give XP to OT_skills with `Skills.AddXP`.
 - Give XP to evolent_skills with `Skills.AddXP`.
 - Give XP to pickle_xp with `Skills.AddXP`.
+- Return the answers of a qb-input style dialog shown with ox_lib. They were empty.
 
 ## [1.1.1] - 2026-10-22
 
