@@ -114,7 +114,7 @@ Framework.GetItem = function(src, item, metadata)
     local playerInventory = playerData.items
     local repackedTable = {}
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             table.insert(repackedTable, {
                 name = v.name,
                 count = v.amount or v.count,
@@ -156,7 +156,7 @@ Framework.GetItemCount = function(src, item, metadata)
     local playerInventory = playerData.items
     local count = 0
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             count = count + (v.amount or v.count)
         end
     end
@@ -592,7 +592,7 @@ Framework.GetItemCount = function(src, item, metadata)
     local playerInventory = playerData.items
     local count = 0
     for _, v in pairs(playerInventory) do
-        if v.name == item and (not metadata or v.info == metadata) then
+        if v.name == item and (not metadata or lib.require('@concept_bridge.lib.inventory.shared.provider_items').Matches(v.info, metadata)) then
             count = count + (v.amount or v.count)
         end
     end
