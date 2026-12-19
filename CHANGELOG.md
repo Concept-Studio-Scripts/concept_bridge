@@ -52,6 +52,8 @@
 - Return QBCore hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
 - Return 0 from the QBCore `GetAccountBalance` for an account the player does not have.
 - Return the right `stack` value for QBCore items. It was the opposite.
+- Use query parameters in the Qbox owned-vehicle lookups, and return nothing for a
+  player who is not loaded.
 
 ## [1.1.1] - 2026-10-22
 

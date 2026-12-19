@@ -482,7 +482,8 @@ end
 ---@return table
 Framework.GetOwnedVehicles = function(src)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT vehicle, plate FROM player_vehicles WHERE citizenid = '" .. citizenId .. "'")
+    if not citizenId then return {} end
+    local result = MySQL.Sync.fetchAll('SELECT vehicle, plate FROM player_vehicles WHERE citizenid = ?', { citizenId })
     local vehicles = {}
     for i = 1, #result do
         local vehicle = result[i].vehicle
@@ -495,10 +496,11 @@ end
 ---@description Returns a table of owned vehicles for the player. format is {id = id, vehicle = model, plate = plate}
 ---@param src number
 ---@param plate string
----@return table
+---@return table|false
 Framework.IsVehicleOwnedByPlayer = function(src, plate)
     local citizenId = Framework.GetPlayerIdentifier(src)
-    local result = MySQL.Sync.fetchAll("SELECT id, vehicle, plate FROM player_vehicles WHERE citizenid = '" .. citizenId .. "' AND plate = '" .. plate .. "'")
+    if not citizenId then return false end
+    local result = MySQL.Sync.fetchAll('SELECT id, vehicle, plate FROM player_vehicles WHERE citizenid = ? AND plate = ?', { citizenId, plate })
     if not result[1] then return false end
 
     local id = result[1].id
