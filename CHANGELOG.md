@@ -63,6 +63,8 @@
 - Send and return Qbox stress within 0 and 100, the same value that is stored.
 - Return Qbox hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
 - Count the jobs of players who are online when the bridge restarts.
+- Check and withdraw DHS-BankingSim business money in one database statement, so two
+  withdrawals at the same time cannot push the account below zero.
 
 ## [1.1.1] - 2026-10-22
 
