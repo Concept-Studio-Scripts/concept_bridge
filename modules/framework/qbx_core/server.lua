@@ -277,7 +277,8 @@ Framework.AddHunger = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newHunger = (playerData.metadata.hunger or 0) + value
-    player.Functions.SetMetaData('hunger', lib.math.clamp(newHunger, 0, 100))
+    newHunger = lib.math.clamp(newHunger, 0, 100)
+    player.Functions.SetMetaData('hunger', newHunger)
     --TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newHunger
 end
@@ -291,7 +292,8 @@ Framework.AddThirst = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newThirst = (playerData.metadata.thirst or 0) + value
-    player.Functions.SetMetaData('thirst', lib.math.clamp(newThirst, 0, 100))
+    newThirst = lib.math.clamp(newThirst, 0, 100)
+    player.Functions.SetMetaData('thirst', newThirst)
     --TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newThirst
 end
