@@ -132,9 +132,9 @@ end
 ---@return boolean
 Inventory.AddStashItems = function(id, items)
     if type(items) ~= "table" then return false end
-    local success = false
+    local success = next(items) ~= nil
     for _, v in pairs(items) do
-        success = ox_inventory:AddItem(id, v.item, v.count or v.amount, v.metadata or v.info or {})
+        if not ox_inventory:AddItem(id, v.item, v.count or v.amount, v.metadata or v.info or {}) then success = false end
     end
     return success
 end
