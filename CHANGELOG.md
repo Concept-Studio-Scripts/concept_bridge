@@ -41,6 +41,7 @@
 - Return an empty list from the ESX `GetOwnedVehicles` while the player is not loaded.
 - Respect the required count in the ESX `HasItem`.
 - Return no row from the ESX `GetItem` when the player has none of the item.
+- Fill `onDuty` in the ESX server job data.
 
 ## [1.1.1] - 2026-10-22
 
