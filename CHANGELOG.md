@@ -47,6 +47,7 @@
   filter never found anything before.
 - Use query parameters in the QBCore owned-vehicle lookups, and return nothing for a
   player who is not loaded.
+- Start from 0 in the QBCore `AddStress` when the player has no stress value yet.
 
 ## [1.1.1] - 2026-10-22
 
