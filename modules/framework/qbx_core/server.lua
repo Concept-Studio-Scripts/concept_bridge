@@ -365,8 +365,9 @@ end
 ---@param src number
 ---@return string | nil
 Framework.GetPlayerGang = function(src)
-    local player = Framework.GetPlayer(src).PlayerData
-    return player.gang.name
+    local player = Framework.GetPlayer(src)
+    if not player then return end
+    return player.PlayerData.gang.name
 end
 
 ---@description This will get a table of player sources that have the specified job name.
