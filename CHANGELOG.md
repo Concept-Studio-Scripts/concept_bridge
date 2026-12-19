@@ -82,6 +82,8 @@
 - Return the right `stack` value for codem-inventory items. It was the opposite.
 - Remove server-created entities from the clients when their script stops or
   `DestroyBulk` is called. They stayed in the world.
+- Forget deleted server entities, so a stopping script no longer deletes an id that
+  another script uses by then.
 
 ## [1.1.1] - 2026-10-22
 
