@@ -23,7 +23,8 @@ function QBToOxInput(data)
             type = QBTypeToOxType(v.type),
             password = v.type == "password" or nil,
             required = v.isRequired,
-            default = v.placeholder,
+            default = v.default,
+            placeholder = v.placeholder,
         }
         if v.type == "select" then
             input.options = {}
