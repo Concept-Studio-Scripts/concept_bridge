@@ -98,6 +98,7 @@
 - Show effects that cannot loop in `Particle.Play`.
 - Apply the colour to looped particle effects.
 - Delete props that are stuck to the player in `Utility.ReloadSkin`.
+- Take off props that a restored look does not have in `Utility.SetEntitySkinData`.
 
 ## [1.1.1] - 2026-10-22
 
