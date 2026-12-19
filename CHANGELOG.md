@@ -90,6 +90,8 @@
 - Remove server markers when the script that made them stops.
 - Send the markers of `Marker.CreateBulk` in one event. It sent one event per marker and
   then a bulk event that clients could not use.
+- Keep the animation loop running when an `onComplete` function fails, and let it start
+  the next animation with the same id.
 
 ## [1.1.1] - 2026-10-22
 
