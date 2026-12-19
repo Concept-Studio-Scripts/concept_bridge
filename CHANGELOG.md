@@ -42,6 +42,7 @@
 - Respect the required count in the ESX `HasItem`.
 - Return no row from the ESX `GetItem` when the player has none of the item.
 - Fill `onDuty` in the ESX server job data.
+- Fill `onDuty` in the ESX client job data.
 
 ## [1.1.1] - 2026-10-22
 
