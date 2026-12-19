@@ -95,7 +95,11 @@ function Utility.SetEntitySkinData(entity, skinData)
         SetPedComponentVariation(entity, i, skinData.clothing[i][1], skinData.clothing[i][2], 0)
     end
     for i = 0, 13 do
-        SetPedPropIndex(entity, i, skinData.props[i][1], skinData.props[i][2], false)
+        if skinData.props[i][1] < 0 then
+            ClearPedProp(entity, i)
+        else
+            SetPedPropIndex(entity, i, skinData.props[i][1], skinData.props[i][2], false)
+        end
     end
     return true
 end
