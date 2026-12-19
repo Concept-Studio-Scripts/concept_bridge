@@ -593,7 +593,7 @@ end
 ---@description Returns a table of owned vehicles for the player. format is {id = id, vehicle = model, plate = plate}
 ---@param src number
 ---@param plate string
----@return table
+---@return table|false
 Framework.IsVehicleOwnedByPlayer = function(src, plate)
     local citizenId = Framework.GetPlayerIdentifier(src)
     if not citizenId then return false end

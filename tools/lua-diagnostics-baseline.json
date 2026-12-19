@@ -806,15 +806,6 @@
     {
       "side": "server",
       "file": "modules/framework/es_extended/server.lua",
-      "code": "return-type-mismatch",
-      "source": "if not result[1] then return false end",
-      "message": "Annotations specify that return value #1 has a type of `table`, returning value of type `boolean` here instead.\n- `boolean` cannot match `table`\n- Type `boolean` cannot match `table`",
-      "count": 1,
-      "reason": "legacyAnnotation"
-    },
-    {
-      "side": "server",
-      "file": "modules/framework/es_extended/server.lua",
       "code": "undefined-doc-param",
       "source": "---@param source number",
       "message": "Undefined param `source`.",
