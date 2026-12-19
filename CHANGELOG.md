@@ -92,6 +92,8 @@
   then a bulk event that clients could not use.
 - Keep the animation loop running when an `onComplete` function fails, and let it start
   the next animation with the same id.
+- Keep one animation loop when animations are stopped and started quickly, and none when
+  nothing plays.
 
 ## [1.1.1] - 2026-10-22
 
