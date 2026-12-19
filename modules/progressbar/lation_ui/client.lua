@@ -54,8 +54,8 @@ end
 ---@return table
 local function convertFromOx(options)
     if not options then return options end
-    local prop1 = options.prop or {}
-    local prop2 = options.propTwo or {}
+    local prop1 = options.prop?[1] or options.prop or {}
+    local prop2 = options.prop?[2] or options.propTwo or {}
     return {
         duration = options.duration,
         label = options.label,
