@@ -253,7 +253,8 @@ Framework.AddStress = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newStress = (playerData.metadata.stress or 0) + value
-    player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
+    newStress = lib.math.clamp(newStress, 0, 100)
+    player.Functions.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
 end
@@ -267,7 +268,8 @@ Framework.RemoveStress = function(src, value)
     if not player then return end
     local playerData = player.PlayerData
     local newStress = (playerData.metadata.stress or 0) - value
-    player.Functions.SetMetaData('stress', lib.math.clamp(newStress, 0, 100))
+    newStress = lib.math.clamp(newStress, 0, 100)
+    player.Functions.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
     return newStress
 end
