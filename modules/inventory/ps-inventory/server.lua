@@ -28,10 +28,11 @@ Inventory.AddItem = function(src, item, count, slot, metadata)
     return success or false
 end
 
-local function runMetadataSearch(src, metadata)
+local function runMetadataSearch(src, item, metadata)
+    local items = lib.require('@concept_bridge.lib.inventory.shared.provider_items')
     local inv = Framework.GetPlayerInventory(src) or {}
     for k, v in pairs(inv) do
-        if v.metadata and v.metadata == metadata then
+        if v.name == item and items.Matches(v.metadata, metadata) then
             return true, v.slot
         end
     end
@@ -49,10 +50,9 @@ Inventory.RemoveItem = function(src, item, count, slot, metadata)
     local definition, reason = QbItems.Get(item)
     if not definition then return false, reason end
     if metadata then
-        local found, itemSlot = runMetadataSearch(src, metadata)
-        if found then
-            slot = itemSlot
-        end
+        local found, itemSlot = runMetadataSearch(src, item, metadata)
+        if not found then return false end
+        slot = itemSlot
     end
     local success = sloth:RemoveItem(src, item, count, slot, 'concept_bridge')
     if not success then return false end
