@@ -16,10 +16,10 @@ end
 Notify.SendNotify = function(message, _type, time)
     time = time or 3000
     if type(Framework) == 'table' and type(Framework.Notify) == 'function' then
-        return Framework.Notify(message, nil, time)
+        return Framework.Notify(message, _type, time)
     end
     if lib and lib.notify then
-        return lib.notify({ description = message, type = 'inform', duration = time })
+        return lib.notify({ description = message, type = _type or 'inform', duration = time })
     end
 end
 
@@ -33,10 +33,10 @@ end
 Notify.SendNotification = function(title, message, _type, time, props)
     time = time or 3000
     if type(Framework) == 'table' and type(Framework.Notify) == 'function' then
-        return Framework.Notify(message, nil, time)
+        return Framework.Notify(message, _type, time)
     end
     if lib and lib.notify then
-        return lib.notify({ title = title, description = message, type = 'inform', duration = time })
+        return lib.notify({ title = title, description = message, type = _type or 'inform', duration = time })
     end
 end
 
