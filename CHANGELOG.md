@@ -32,6 +32,8 @@
 - Keep the clothing converters on the server, so qb-clothing and esx_skin no longer
   fail with `ConvertToDefault` missing on their first appearance call, including when
   rcore_clothing or 17mov_CharacterSystem is installed but stopped.
+- Return the label, weight and image from the ESX server `GetItemInfo`. It was empty for
+  every item.
 
 ## [1.1.1] - 2026-10-22
 

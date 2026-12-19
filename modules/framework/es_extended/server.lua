@@ -160,9 +160,9 @@ end
 --- @param item string
 --- @return table {name, label, stack, weight, description, image}
 Framework.GetItemInfo = function(item)
-    local items = Framework.ItemList()
+    local items = Framework.ItemList().Items
     if not items[item] then return {} end
-    return {name = item, label = items[item].label, stack = false, weight = items[item].weight, description = items[item].description, image = items[item].image}
+    return {name = item, label = items[item].label, stack = true, weight = items[item].weight, description = items[item].description, image = items[item].image}
 end
 
 ---@description This will return the count of the item in the players inventory, if not found will return 0.
