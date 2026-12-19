@@ -61,6 +61,7 @@
 - Return nothing from the Qbox `GetPlayerGang` while the player is not loaded.
 - Start from 0 in the Qbox `AddStress` when the player has no stress value yet.
 - Send and return Qbox stress within 0 and 100, the same value that is stored.
+- Return Qbox hunger and thirst within 0 and 100 after `AddHunger` and `AddThirst`.
 
 ## [1.1.1] - 2026-10-22
 
