@@ -85,6 +85,7 @@
 - Forget deleted server entities, so a stopping script no longer deletes an id that
   another script uses by then.
 - Respect `heading` in `ServerEntity.CreateBulk`.
+- Turn a spawned entity at once when its `rotation` or `heading` is updated.
 
 ## [1.1.1] - 2026-10-22
 
