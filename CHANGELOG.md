@@ -88,6 +88,8 @@
 - Turn a spawned entity at once when its `rotation` or `heading` is updated.
 - Send the existing server markers to players who join later.
 - Remove server markers when the script that made them stops.
+- Send the markers of `Marker.CreateBulk` in one event. It sent one event per marker and
+  then a bulk event that clients could not use.
 
 ## [1.1.1] - 2026-10-22
 
